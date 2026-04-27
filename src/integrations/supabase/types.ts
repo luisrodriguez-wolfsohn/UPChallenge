@@ -1,3 +1,39 @@
+      features: {
+        Row: {
+          id: string;
+          name: string;
+          icon: string | null;
+          created_at: string;
+        }
+        Insert: {
+          id?: string;
+          name: string;
+          icon?: string | null;
+          created_at?: string;
+        }
+        Update: {
+          id?: string;
+          name?: string;
+          icon?: string | null;
+          created_at?: string;
+        }
+        Relationships: [];
+      },
+      product_features: {
+        Row: {
+          product_id: string;
+          feature_id: string;
+        }
+        Insert: {
+          product_id: string;
+          feature_id: string;
+        }
+        Update: {
+          product_id?: string;
+          feature_id?: string;
+        }
+        Relationships: [];
+      },
 export type Json =
   | string
   | number
@@ -47,6 +83,39 @@ export type Database = {
         ]
       }
       products: {
+              profiles: {
+                Row: {
+                  id: string
+                  email: string
+                  first_name: string | null
+                  last_name: string | null
+                  created_at: string
+                  updated_at: string | null
+                  is_approved: boolean | null
+                  role: string | null // 'user' | 'admin'
+                }
+                Insert: {
+                  id: string
+                  email: string
+                  first_name?: string | null
+                  last_name?: string | null
+                  created_at?: string
+                  updated_at?: string | null
+                  is_approved?: boolean | null
+                  role?: string | null
+                }
+                Update: {
+                  id?: string
+                  email?: string
+                  first_name?: string | null
+                  last_name?: string | null
+                  created_at?: string
+                  updated_at?: string | null
+                  is_approved?: boolean | null
+                  role?: string | null
+                }
+                Relationships: []
+              },
         Row: {
           created_at: string
           description: string | null

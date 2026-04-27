@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Footer from "@/components/Footer";
+import { ProductFeaturesBlock } from "@/components/ProductFeaturesBlock";
 import { supabase } from "@/integrations/supabase/client";
 
 interface Product {
@@ -94,6 +95,9 @@ const ProductDetail = () => {
             <p className="text-foreground leading-relaxed whitespace-pre-line">{product.description}</p>
           </div>
         )}
+
+        {/* Bloque de características */}
+        <ProductFeaturesBlock productId={product.id} />
       </main>
 
       <Footer />

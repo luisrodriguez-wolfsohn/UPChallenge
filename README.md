@@ -1,3 +1,34 @@
+# 🆕 Actualizaciones y Nuevas Funcionalidades
+
+Se implementaron las siguientes funcionalidades:
+
+- Registro de usuario (Sign Up)
+- Inicio de sesión (Sign In)
+- Cierre de sesión y menú de usuario
+- Gestión de permisos de administrador
+- CRUD de características de producto
+- Visualización de características en el detalle de producto
+
+Puedes ver capturas de cada sección a continuación (guarda las imágenes en `public/printscreens/`):
+
+### Registro de usuario
+![Registro](public/printscreens/register.png)
+
+### Inicio de sesión
+![Login](public/printscreens/login.png)
+
+### Menú de usuario y cierre de sesión
+![Logout](public/printscreens/logout-menu.png)
+
+### Panel de administración de usuarios
+![Admin Users](public/printscreens/admin-users.png)
+
+### CRUD de características de producto
+![Admin Features](public/printscreens/admin-features.png)
+
+### Visualización de características en detalle de producto
+![Product Features](public/printscreens/product-features.png)
+
 # Aeroflow - Seamless Shopping
 
 Una plataforma de comercio electrónico moderna diseñada para proporcionar una experiencia de compra fluida y sin fricción.

@@ -1,3 +1,4 @@
+import AdminFeatures from "./pages/AdminFeatures.tsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -8,6 +9,10 @@ import ProductDetail from "./pages/ProductDetail.tsx";
 import Admin from "./pages/Admin.tsx";
 import AddProduct from "./pages/AddProduct.tsx";
 import NotFound from "./pages/NotFound.tsx";
+
+import Register from "./pages/Register.tsx";
+import Login from "./pages/Login.tsx";
+import AdminUsers from "./pages/AdminUsers.tsx";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +27,10 @@ const App = () => (
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/add-product" element={<AddProduct />} />
+          <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/admin/features" element={<AdminFeatures />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
