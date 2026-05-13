@@ -9,6 +9,7 @@ import ProductDetail from "./pages/ProductDetail.tsx";
 import Admin from "./pages/Admin.tsx";
 import AddProduct from "./pages/AddProduct.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Favorites from "./pages/Favorites.tsx";
 
 import Register from "./pages/Register.tsx";
 import Login from "./pages/Login.tsx";
@@ -25,6 +26,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/favorites" element={<Favorites />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/add-product" element={<AddProduct />} />
           <Route path="/admin/users" element={<AdminUsers />} />

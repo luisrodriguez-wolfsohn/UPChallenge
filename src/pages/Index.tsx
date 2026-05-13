@@ -1,7 +1,7 @@
 import CategoryList from "@/components/CategoryList";
 import Layout from "@/components/Layout";
 import ProductCard from "@/components/ProductCard";
-import SearchBar from "@/components/SearchBar";
+import SearchBarAdvanced from "@/components/SearchBarAdvanced";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -18,9 +18,12 @@ const PRODUCTS_PER_PAGE = 10;
 
 const Index = () => {
   const [search, setSearch] = useState("");
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [searching, setSearching] = useState(false);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -48,10 +51,12 @@ const Index = () => {
     fetchProducts();
   }, []);
 
-  // Filter by search
-  const filtered = allProducts.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase())
-  );
+  // Filter by search and date range
+  const filtered = allProducts.filter((p) => {
+    const matchesSearch = search === "" || p.name.toLowerCase().includes(search.toLowerCase());
+    // Date filtering would happen here if we had product dates in the products table
+    return matchesSearch;
+  });
 
   // Pagination logic
   const totalPages = Math.ceil(filtered.length / PRODUCTS_PER_PAGE);
@@ -61,7 +66,15 @@ const Index = () => {
   // Reset to page 1 when search changes
   useEffect(() => {
     setCurrentPage(1);
-  }, [search]);
+  }, [search, startDate, endDate]);
+
+  const handleSearch = (query: string, sDate: Date | null, eDate: Date | null) => {
+    setSearch(query);
+    setStartDate(sDate);
+    setEndDate(eDate);
+    setSearching(true);
+    setTimeout(() => setSearching(false), 500);
+  };
 
   const handlePrevPage = () => {
     setCurrentPage((prev) => Math.max(1, prev - 1));
@@ -114,13 +127,10 @@ const Index = () => {
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-8 space-y-10">
-        {/* Search */}
-        <section>
-          <h2 className="text-2xl font-bold text-foreground mb-4">Buscar</h2>
-          <SearchBar value={search} onChange={setSearch} />
-        </section>
+      {/* Search Section - Full Width */}
+      <SearchBarAdvanced onSearch={handleSearch} loading={searching} />
 
+      <div className="container mx-auto px-4 py-10 space-y-10">
         {/* Categories */}
         <section>
           <h2 className="text-2xl font-bold text-foreground mb-4">Categorías</h2>

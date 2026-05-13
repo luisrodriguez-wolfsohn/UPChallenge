@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Footer from "@/components/Footer";
 import { ProductFeaturesBlock } from "@/components/ProductFeaturesBlock";
+import { ProductAvailabilityBlock } from "@/components/ProductAvailabilityBlock";
 import { supabase } from "@/integrations/supabase/client";
 
 interface Product {
@@ -98,6 +99,9 @@ const ProductDetail = () => {
 
         {/* Bloque de características */}
         <ProductFeaturesBlock productId={product.id} />
+
+        {/* Bloque de disponibilidad */}
+        <ProductAvailabilityBlock productId={product.id} />
       </main>
 
       <Footer />
